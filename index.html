@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Marvhic Guinto — Strategic Operations, Enterprise Account Leadership &amp; Revenue Systems</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Newsreader', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            alabaster: '#FAF9F6',
+            ink: '#18181B',
+            stonewarm: '#E4E4E7',
+            forest: {
+              50: '#ECFDF5',
+              100: '#D1FAE5',
+              700: '#15803D',
+              800: '#166534',
+              900: '#0F5132',
+            },
+            terracotta: {
+              50: '#FFF7ED',
+              100: '#FFEDD5',
+              700: '#B45309',
+              800: '#9A3412',
+            },
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: #FAF9F6;
+      color: #18181B;
+    }
+
+    /* Smooth accordion transition */
+    .playbook-body {
+      transition: max-height 0.28s ease, opacity 0.22s ease;
+    }
+
+    /* Executive Print Stylesheet for clean 1-to-2 page PDF leave-behind */
+    @media print {
+      @page {
+        margin: 0.55in 0.6in;
+      }
+      body {
+        background-color: #FFFFFF !important;
+        color: #18181B !important;
+        font-size: 10.5pt;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-expand {
+        display: block !important;
+        max-height: none !important;
+        opacity: 1 !important;
+      }
+      .print-card {
+        background-color: #FFFFFF !important;
+        border-color: #D4D4D8 !important;
+        box-shadow: none !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+      .print-section {
+        break-inside: avoid;
+        page-break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-alabaster font-sans text-ink antialiased selection:bg-forest-900 selection:text-white">
+  <!-- Non-blocking Confirmation Toast -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="no-print fixed bottom-6 right-6 z-50 hidden max-w-sm rounded-xl border border-stonewarm bg-ink px-4 py-3 text-sm font-medium text-white shadow-xl"
+  >
+    <div class="flex items-center gap-2.5">
+      <span class="h-2 w-2 shrink-0 rounded-full bg-emerald-400"></span>
+      <span id="toast-message">Executive summary copied to clipboard.</span>
+    </div>
+  </div>
+
+  <!-- Top Editorial Masthead & Action Bar -->
+  <header class="no-print sticky top-0 z-30 border-b border-stonewarm/90 bg-alabaster/95 backdrop-blur-md">
+    <div class="mx-auto flex max-w-5xl flex-wrap items-center justify-between gap-3 px-4 py-3.5 sm:px-8">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg border border-forest-900/20 bg-forest-900 font-serif text-base font-semibold tracking-tight text-alabaster">
+          MG
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span class="text-sm font-semibold tracking-tight text-ink">Marvhic Guinto</span>
+            <span class="text-zinc-300">|</span>
+            <span class="text-xs font-medium text-zinc-600">Executive Strategy Portfolio &amp; Career Trajectory</span>
+          </div>
+          <p class="text-[11px] text-zinc-500">Strategic Operations • Enterprise Account Leadership • Revenue Systems</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <button
+          id="copy-summary-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg border border-stonewarm bg-white px-3.5 py-2 text-xs font-semibold text-ink shadow-2xs transition hover:border-forest-900 hover:text-forest-900 focus:outline-none focus:ring-2 focus:ring-forest-900/20 sm:text-sm"
+        >
+          <svg class="h-4 w-4 text-forest-900" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Copy Executive Summary</span>
+        </button>
+
+        <button
+          id="print-pdf-btn"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg bg-forest-900 px-4 py-2 text-xs font-semibold text-white shadow-2xs transition hover:bg-forest-800 focus:outline-none focus:ring-2 focus:ring-forest-900 focus:ring-offset-2 sm:text-sm"
+        >
+          <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          <span>Print / Save as PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-8 sm:py-14">
+    <!-- 1. EDITORIAL HEADER & EXECUTIVE THESIS -->
+    <section class="print-section border-b border-stonewarm pb-10">
+      <div class="flex flex-wrap items-center justify-between gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-forest-900">
+        <span>Executive Strategy Brief &amp; Career Trajectory</span>
+        <span class="text-zinc-500">Greater Los Angeles • Remote US</span>
+      </div>
+
+      <h1 class="mt-4 font-serif text-3xl font-medium leading-[1.15] tracking-tight text-ink sm:text-5xl">
+        Scaling High-Volume Portfolios &amp; Multi-Site Operations Through Structured Execution
+      </h1>
+
+      <p class="mt-5 max-w-3xl text-base leading-relaxed text-zinc-700 sm:text-lg">
+        <strong class="font-semibold text-ink">Marvhic Guinto</strong> — Strategic Operations, Enterprise Account Leadership &amp; Revenue Systems. Over <strong class="font-semibold text-ink">11+ years</strong> across healthcare account portfolios and multi-location physical operations, I build the CRM governance, provider data scorecards, and repeatable operating cadences that turn complex, high-volume books of business into predictable retention and expansion.
+      </p>
+
+      <!-- Key Proof-Point Metrics Ribbon -->
+      <div class="mt-8 grid grid-cols-2 gap-3.5 sm:grid-cols-4">
+        <div class="print-card rounded-xl border border-stonewarm bg-white p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Portfolio Scale</div>
+          <div class="mt-1.5 font-serif text-2xl font-semibold text-ink sm:text-3xl">~400</div>
+          <div class="mt-1 text-xs leading-snug text-zinc-600">Accounts managed (~$2.5M ARR)</div>
+        </div>
+
+        <div class="print-card rounded-xl border border-stonewarm bg-white p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Enterprise Tier</div>
+          <div class="mt-1.5 font-serif text-2xl font-semibold text-forest-900 sm:text-3xl">$50k+</div>
+          <div class="mt-1 text-xs leading-snug text-zinc-600">ARR multi-provider accounts (50+ providers)</div>
+        </div>
+
+        <div class="print-card rounded-xl border border-stonewarm bg-white p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Leadership Tenure</div>
+          <div class="mt-1.5 font-serif text-2xl font-semibold text-ink sm:text-3xl">11+ Yrs</div>
+          <div class="mt-1 text-xs leading-snug text-zinc-600">Cross-functional &amp; operational experience</div>
+        </div>
+
+        <div class="print-card rounded-xl border border-stonewarm bg-white p-4 sm:p-5">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-zinc-500">Peer &amp; Exec Honor</div>
+          <div class="mt-1.5 font-serif text-2xl font-semibold text-terracotta-800 sm:text-3xl">3x MVP</div>
+          <div class="mt-1 text-xs leading-snug text-zinc-600">Operations Team MVP awards</div>
+        </div>
+      </div>
+
+      <!-- Interactive Role Lens Switcher -->
+      <div class="mt-10 rounded-2xl border border-stonewarm bg-white p-6 shadow-2xs sm:p-7">
+        <div class="flex flex-col justify-between gap-4 border-b border-stonewarm/80 pb-5 lg:flex-row lg:items-center">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest-900">Role Lens Switcher</span>
+            <h2 class="mt-1 font-serif text-xl font-medium text-ink sm:text-2xl">Value Proposition &amp; Organizational Fit</h2>
+          </div>
+
+          <div id="lens-tabs" class="no-print flex flex-wrap gap-2" role="tablist" aria-label="Select leadership lens">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-lens="all"
+              class="lens-btn rounded-lg bg-forest-900 px-3.5 py-2 text-xs font-semibold text-white transition"
+            >
+              All Leadership Tracks
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-lens="cs-am"
+              class="lens-btn rounded-lg border border-stonewarm bg-alabaster px-3.5 py-2 text-xs font-semibold text-zinc-700 transition hover:border-forest-900/50 hover:text-forest-900"
+            >
+              Customer Success &amp; Enterprise AM
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-lens="revops"
+              class="lens-btn rounded-lg border border-stonewarm bg-alabaster px-3.5 py-2 text-xs font-semibold text-zinc-700 transition hover:border-forest-900/50 hover:text-forest-900"
+            >
+              Revenue Operations &amp; CRM Governance
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-lens="program-ops"
+              class="lens-btn rounded-lg border border-stonewarm bg-alabaster px-3.5 py-2 text-xs font-semibold text-zinc-700 transition hover:border-forest-900/50 hover:text-forest-900"
+            >
+              Program &amp; Multi-Site Operations
+            </button>
+          </div>
+        </div>
+
+        <div class="mt-5 grid grid-cols-1 gap-6 lg:grid-cols-12">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="lens-eyebrow" class="rounded-md bg-forest-50 px-2.5 py-1 text-xs font-semibold text-forest-900 ring-1 ring-inset ring-forest-900/15">
+                Executive Overview
+              </span>
+              <span id="lens-focus-tag" class="text-xs font-medium text-zinc-500">
+                Commercial Stewardship • Systems Architecture • Multi-Site Execution
+              </span>
+            </div>
+
+            <h3 id="lens-headline" class="mt-3 font-serif text-xl font-medium leading-snug text-ink sm:text-2xl">
+              Bridging frontline customer leadership with disciplined CRM governance and multi-site operational rigor.
+            </h3>
+
+            <p id="lens-brief" class="mt-2.5 text-sm leading-relaxed text-zinc-600 sm:text-base">
+              Organizations scaling complex portfolios often struggle to balance executive depth on high-value accounts with operational consistency across hundreds of locations or providers. Having led a ~400-account (~$2.5M ARR) healthcare portfolio alongside multi-site physical operations, I build the workflows, scorecards, and cross-functional alignment that protect revenue and eliminate friction.
+            </p>
+          </div>
+
+          <div class="rounded-xl border border-stonewarm/90 bg-alabaster p-4 sm:p-5 lg:col-span-5">
+            <div class="text-[11px] font-bold uppercase tracking-[0.14em] text-zinc-500">Highlighted Competencies</div>
+            <ul id="lens-competencies" class="mt-3 space-y-2.5 text-xs font-medium text-ink sm:text-sm">
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest-900"></span>
+                <span>Dual-speed portfolio ownership across ~400 accounts (~$2.5M ARR) and $50k+ multi-provider enterprise groups</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest-900"></span>
+                <span>Salesforce task-routing architecture, CRM data audits, and automated completeness scorecards</span>
+              </li>
+              <li class="flex items-start gap-2.5">
+                <span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest-900"></span>
+                <span>Multi-location SOP design, inventory/demand modeling, and 3x Operations Team MVP execution</span>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. CAREER TRAJECTORY & PROVEN MILESTONES -->
+    <section class="mt-12">
+      <div class="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest-900">Strategic Chapters</span>
+          <h2 class="mt-1 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+            Career Trajectory &amp; Proven Milestones
+          </h2>
+        </div>
+        <p class="text-xs text-zinc-500 sm:text-sm">Four progressive chapters of operational, commercial, and systems leadership</p>
+      </div>
+
+      <div class="mt-7 grid grid-cols-1 gap-5 md:grid-cols-2">
+        <!-- Phase I -->
+        <article class="print-card flex flex-col justify-between rounded-2xl border border-stonewarm bg-white p-6 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-terracotta-800">Phase I</span>
+              <span class="rounded-full bg-terracotta-50 px-3 py-0.5 text-xs font-semibold text-terracotta-800 ring-1 ring-inset ring-terracotta-700/15">
+                3x Operations Team MVP
+              </span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-medium text-ink">
+              Multi-Site Operations &amp; Supply Chain Foundations
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600">
+              Built inventory modeling, standard operating procedures, and vendor workflows across multiple physical locations—creating dependable fulfillment and operational discipline that earned recognition as a <strong class="font-semibold text-ink">3x Operations Team MVP</strong>.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5 border-t border-stonewarm/70 pt-4 text-xs font-medium text-zinc-600">
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Inventory Modeling</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Standard Operating Procedures</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Vendor Workflows</span>
+          </div>
+        </article>
+
+        <!-- Phase II -->
+        <article class="print-card flex flex-col justify-between rounded-2xl border border-stonewarm bg-white p-6 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-forest-900">Phase II</span>
+              <span class="rounded-full bg-forest-50 px-3 py-0.5 text-xs font-semibold text-forest-900 ring-1 ring-inset ring-forest-900/15">
+                ~400 Accounts • ~$2.5M ARR
+              </span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-medium text-ink">
+              Enterprise &amp; High-Volume Portfolio Scale
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600">
+              Managed <strong class="font-semibold text-ink">~400 accounts totaling ~$2.5M ARR</strong>, including <strong class="font-semibold text-ink">$50k+ ARR multi-provider healthcare enterprise accounts (50+ providers)</strong>, balancing retention, organic expansion, and executive stakeholder alignment across distinct service tiers.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5 border-t border-stonewarm/70 pt-4 text-xs font-medium text-zinc-600">
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Retention &amp; Expansion</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">50+ Provider Enterprise Groups</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Executive Alignment</span>
+          </div>
+        </article>
+
+        <!-- Phase III -->
+        <article class="print-card flex flex-col justify-between rounded-2xl border border-stonewarm bg-white p-6 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-forest-900">Phase III</span>
+              <span class="rounded-full bg-forest-50 px-3 py-0.5 text-xs font-semibold text-forest-900 ring-1 ring-inset ring-forest-900/15">
+                Salesforce &amp; Data Governance
+              </span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-medium text-ink">
+              Revenue Systems &amp; Provider Data Governance
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600">
+              Architected Salesforce task-routing, CRM audit frameworks, and completeness scorecards—tracking credentials, insurance coverage, call tracking, and automated outreach—that improved data accuracy, operational visibility, and customer conversion.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5 border-t border-stonewarm/70 pt-4 text-xs font-medium text-zinc-600">
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Salesforce Task Routing</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">CRM Audit Frameworks</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Completeness Scorecards</span>
+          </div>
+        </article>
+
+        <!-- Phase IV -->
+        <article class="print-card flex flex-col justify-between rounded-2xl border border-stonewarm bg-white p-6 shadow-2xs">
+          <div>
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-[0.14em] text-zinc-600">Phase IV</span>
+              <span class="rounded-full bg-zinc-100 px-3 py-0.5 text-xs font-semibold text-zinc-700 ring-1 ring-inset ring-zinc-300">
+                Civic &amp; Board Leadership
+              </span>
+            </div>
+            <h3 class="mt-3 font-serif text-xl font-medium text-ink">
+              Civic &amp; Community Stewardship
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600">
+              Served as volunteer President &amp; Garden Manager for a large community garden, modernizing plot operations, irrigation systems, and volunteer coordination across diverse community stakeholders through transparent governance and shared accountability.
+            </p>
+          </div>
+          <div class="mt-5 flex flex-wrap gap-1.5 border-t border-stonewarm/70 pt-4 text-xs font-medium text-zinc-600">
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Stakeholder Governance</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Infrastructure &amp; Irrigation</span>
+            <span class="rounded-md bg-alabaster px-2.5 py-1 ring-1 ring-inset ring-stonewarm">Volunteer Coordination</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. OPERATING PHILOSOPHY -->
+    <section class="print-section mt-14">
+      <div class="border-t border-stonewarm pt-10">
+        <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest-900">Principles &amp; Practice</span>
+        <h2 class="mt-1 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+          Operating Philosophy
+        </h2>
+        <p class="mt-2 max-w-2xl text-sm leading-relaxed text-zinc-600 sm:text-base">
+          How my approach to portfolio leadership, cross-functional execution, and self-management has matured over eleven years of scaling teams and accounts.
+        </p>
+
+        <div class="mt-7 grid grid-cols-1 gap-5 lg:grid-cols-3">
+          <!-- Column 1: What I've Left Behind -->
+          <article class="print-card rounded-2xl border border-stonewarm bg-white p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-zinc-500">Evolution of Practice</div>
+            <h3 class="mt-2 font-serif text-xl font-medium text-ink">What I’ve Left Behind</h3>
+            <div class="mt-4 space-y-4 text-sm leading-relaxed text-zinc-600">
+              <div class="border-l-2 border-stonewarm pl-3.5">
+                <div class="font-semibold text-ink">Reactive Inbox Triage → Structured Health Scorecards</div>
+                <p class="mt-1">
+                  Moved away from managing renewals and account risk out of ad-hoc email threads toward tiered segmentation, audit queues, and proactive health indicators.
+                </p>
+              </div>
+              <div class="border-l-2 border-stonewarm pl-3.5">
+                <div class="font-semibold text-ink">Siloed Troubleshooting → Early Cross-Functional Alignment</div>
+                <p class="mt-1">
+                  Replaced solving downstream friction in isolation with early alignment across Sales, Implementation, Operations, and Product before commitments harden.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 2: Current Focus Areas -->
+          <article class="print-card rounded-2xl border border-stonewarm bg-white p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-forest-900">Active Priorities</div>
+            <h3 class="mt-2 font-serif text-xl font-medium text-ink">Current Focus Areas</h3>
+            <div class="mt-4 space-y-4 text-sm leading-relaxed text-zinc-600">
+              <div class="border-l-2 border-forest-900 pl-3.5">
+                <div class="font-semibold text-ink">Repeatable Readiness Playbooks</div>
+                <p class="mt-1">
+                  Standardizing onboarding checkpoints, data validation routines, and rollout trackers for complex multi-site and multi-provider organizations.
+                </p>
+              </div>
+              <div class="border-l-2 border-forest-900 pl-3.5">
+                <div class="font-semibold text-ink">Signal-to-Priority Weekly Cadence</div>
+                <p class="mt-1">
+                  Translating CRM completeness, utilization, and operational data signals into clear, accountable weekly priorities for account and ops teams.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <!-- Column 3: Leadership Blind Spot & Guardrail -->
+          <article class="print-card rounded-2xl border border-terracotta-700/25 bg-terracotta-50/35 p-6">
+            <div class="text-xs font-bold uppercase tracking-[0.12em] text-terracotta-800">Self-Awareness &amp; Discipline</div>
+            <h3 class="mt-2 font-serif text-xl font-medium text-ink">Leadership Blind Spot &amp; Guardrail</h3>
+            <div class="mt-4 space-y-3 text-sm leading-relaxed text-zinc-700">
+              <p>
+                <strong class="font-semibold text-ink">The Blind Spot:</strong> Because I value clean workflows, scorecards, and CRM structure, my first instinct when friction appears is to design a new tracking mechanism or rubric—even when a brief, direct conversation would uncover the real root cause faster.
+              </p>
+              <div class="rounded-xl border border-terracotta-700/20 bg-white p-3.5">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">Deliberate Guardrail</div>
+                <p class="mt-1 text-xs leading-relaxed text-zinc-700 sm:text-sm">
+                  Before building any new template or process rule, I run a <strong class="font-semibold text-ink">“conversation-first” check</strong>: speak directly with the stakeholder or account lead, verify the underlying bottleneck, and systematize only once the human context is clear.
+                </p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. INTERACTIVE IMPACT CASE STUDIES / PLAYBOOKS -->
+    <section class="mt-14">
+      <div class="border-t border-stonewarm pt-10">
+        <div class="flex flex-col justify-between gap-3 sm:flex-row sm:items-end">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-[0.14em] text-forest-900">Execution Playbooks</span>
+            <h2 class="mt-1 font-serif text-2xl font-medium tracking-tight text-ink sm:text-3xl">
+              Impact Case Studies &amp; Operating Frameworks
+            </h2>
+          </div>
+          <button
+            id="toggle-all-playbooks-btn"
+            type="button"
+            class="no-print w-fit rounded-lg border border-stonewarm bg-white px-3.5 py-1.5 text-xs font-semibold text-zinc-700 transition hover:border-forest-900 hover:text-forest-900"
+          >
+            Expand All Playbooks
+          </button>
+        </div>
+
+        <div class="mt-6 space-y-4">
+          <!-- Playbook Card 1 -->
+          <article class="print-card overflow-hidden rounded-2xl border border-stonewarm bg-white shadow-2xs">
+            <button
+              type="button"
+              aria-expanded="true"
+              class="playbook-toggle flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-alabaster/70 sm:p-6"
+            >
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded bg-forest-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                    Case Study 01
+                  </span>
+                  <span class="text-xs font-medium text-zinc-500">Portfolio Architecture • Retention &amp; Growth</span>
+                </div>
+                <h3 class="mt-2 font-serif text-lg font-medium text-ink sm:text-xl">
+                  Managing Dual-Speed Portfolios (~400 SMB/Mid-Market Accounts + $50k+ Enterprise Accounts)
+                </h3>
+              </div>
+              <span class="no-print flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stonewarm bg-alabaster text-zinc-600 transition">
+                <svg class="chevron-icon h-4 w-4 rotate-180 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="playbook-body print-expand border-t border-stonewarm/80 px-5 pb-6 pt-4 sm:px-6">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="rounded-xl bg-alabaster p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">The Challenge</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+                    Delivering consultative, multi-stakeholder partnership to $50k+ ARR healthcare enterprise accounts (50+ providers) without allowing hundreds of SMB/mid-market accounts (~$2.5M total ARR) to drift into reactive renewal risk.
+                  </p>
+                </div>
+                <div class="rounded-xl bg-alabaster p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">The Operating Model</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+                    Segmented the book into distinct engagement cadences: executive business reviews and custom growth plans for multi-provider groups, paired with automated health alerts, batch audits, and milestone touchpoints for high-volume accounts.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-forest-900/15 bg-forest-50/50 p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">Outcome</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink">
+                    Sustained high retention and expansion across ~400 accounts (~$2.5M ARR) while maintaining trusted executive relationships across complex 50+ provider organizations.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Playbook Card 2 -->
+          <article class="print-card overflow-hidden rounded-2xl border border-stonewarm bg-white shadow-2xs">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="playbook-toggle flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-alabaster/70 sm:p-6"
+            >
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded bg-forest-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-forest-900">
+                    Case Study 02
+                  </span>
+                  <span class="text-xs font-medium text-zinc-500">Revenue Systems • CRM Data Hygiene</span>
+                </div>
+                <h3 class="mt-2 font-serif text-lg font-medium text-ink sm:text-xl">
+                  Designing Provider &amp; Account Completeness Scorecards in Salesforce
+                </h3>
+              </div>
+              <span class="no-print flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stonewarm bg-alabaster text-zinc-600 transition">
+                <svg class="chevron-icon h-4 w-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="playbook-body print-expand hidden border-t border-stonewarm/80 px-5 pb-6 pt-4 sm:px-6">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="rounded-xl bg-alabaster p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">The Challenge</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+                    Multi-provider accounts frequently suffered from incomplete credentialing details, missing insurance coverage fields, unverified photos, or disconnected call-tracking attribution—reducing account performance and obscuring true account health.
+                  </p>
+                </div>
+                <div class="rounded-xl bg-alabaster p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">The Operating Model</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+                    Engineered Salesforce task-routing rules, audit queues, and weighted completeness scorecards that surfaced missing roster attributes automatically and triggered structured outreach workflows.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-forest-900/15 bg-forest-50/50 p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">Outcome</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink">
+                    Eliminated manual spreadsheet auditing, improved directory/CRM data accuracy across multi-location practices, and gave leadership clear visibility into account readiness and patient conversion drivers.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Playbook Card 3 -->
+          <article class="print-card overflow-hidden rounded-2xl border border-stonewarm bg-white shadow-2xs">
+            <button
+              type="button"
+              aria-expanded="false"
+              class="playbook-toggle flex w-full items-center justify-between gap-4 p-5 text-left transition hover:bg-alabaster/70 sm:p-6"
+            >
+              <div>
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="rounded bg-terracotta-50 px-2 py-0.5 text-[11px] font-bold uppercase tracking-wider text-terracotta-800">
+                    Case Study 03
+                  </span>
+                  <span class="text-xs font-medium text-zinc-500">Cross-Functional Governance • Kickoff &amp; Delivery</span>
+                </div>
+                <h3 class="mt-2 font-serif text-lg font-medium text-ink sm:text-xl">
+                  The 3-Part Post-Call Alignment Framework (Preventing Scope Creep &amp; Unverified Promises)
+                </h3>
+              </div>
+              <span class="no-print flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-stonewarm bg-alabaster text-zinc-600 transition">
+                <svg class="chevron-icon h-4 w-4 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+                </svg>
+              </span>
+            </button>
+
+            <div class="playbook-body print-expand hidden border-t border-stonewarm/80 px-5 pb-6 pt-4 sm:px-6">
+              <div class="grid grid-cols-1 gap-4 md:grid-cols-3">
+                <div class="rounded-xl bg-alabaster p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-zinc-500">1. Written Scope Recap</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+                    Send a concise, same-day recap separating confirmed contractual deliverables from exploratory requests—giving stakeholders an immediate, shared source of truth before work begins.
+                  </p>
+                </div>
+                <div class="rounded-xl bg-alabaster p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">2. Internal Feasibility Check</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-zinc-700">
+                    Validate non-standard requests with Implementation, Product, or Operations before committing timelines—preventing downstream friction and protecting internal team bandwidth.
+                  </p>
+                </div>
+                <div class="rounded-xl border border-forest-900/15 bg-forest-50/50 p-4">
+                  <div class="text-[11px] font-bold uppercase tracking-wider text-forest-900">3. Phased Milestone Path</div>
+                  <p class="mt-1.5 text-sm leading-relaxed text-ink">
+                    Anchor Phase 1 on core value delivery while documenting out-of-scope enhancements as a structured Phase 2 expansion path—preserving trust without eroding margins.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Editorial Footer -->
+    <footer class="mt-14 border-t border-stonewarm pt-6 text-xs text-zinc-500 sm:flex sm:items-center sm:justify-between">
+      <div>
+        <strong class="font-semibold text-ink">Marvhic Guinto</strong> • Strategic Operations, Enterprise Account Leadership &amp; Revenue Systems
+      </div>
+      <div class="mt-1.5 sm:mt-0">
+        Greater Los Angeles &amp; Remote US • Executive Strategy Portfolio
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      try {
+        // Role Lens Switcher Content (consistent factual metrics across every lens)
+        const lensContent = {
+          all: {
+            eyebrow: 'Executive Overview',
+            focusTag: 'Commercial Stewardship • Systems Architecture • Multi-Site Execution',
+            headline: 'Bridging frontline customer leadership with disciplined CRM governance and multi-site operational rigor.',
+            brief: 'Organizations scaling complex portfolios often struggle to balance executive depth on high-value accounts with operational consistency across hundreds of locations or providers. Having led a ~400-account (~$2.5M ARR) healthcare portfolio alongside multi-site physical operations, I build the workflows, scorecards, and cross-functional alignment that protect revenue and eliminate friction.',
+            competencies: [
+              'Dual-speed portfolio ownership across ~400 accounts (~$2.5M ARR) and $50k+ multi-provider enterprise groups',
+              'Salesforce task-routing architecture, CRM data audits, and automated completeness scorecards',
+              'Multi-location SOP design, inventory/demand modeling, and 3x Operations Team MVP execution',
+            ],
+          },
+          'cs-am': {
+            eyebrow: 'Customer Success & Enterprise AM',
+            focusTag: 'Retention • Multi-Provider Adoption • Executive Alignment',
+            headline: 'Protecting recurring revenue and driving expansion across high-volume and enterprise healthcare portfolios.',
+            brief: 'With 6+ years in Account Management at WebMD Care Directories, I manage retention, adoption, and organic expansion across ~400 accounts (~$2.5M ARR), including $50k+ ARR enterprise groups spanning 50+ providers. I pair executive relationship stewardship with structured health scorecards and disciplined scope management.',
+            competencies: [
+              'Full-lifecycle ownership of ~400 accounts (~$2.5M ARR) and $50k+ ARR enterprise accounts (50+ providers)',
+              'Proactive renewal cadences, executive business reviews, and provider completeness scorecards',
+              'Structured post-call alignment that prevents scope creep and turns custom requests into Phase 2 expansion',
+            ],
+          },
+          revops: {
+            eyebrow: 'Revenue Operations & CRM Governance',
+            focusTag: 'Salesforce Architecture • Data Hygiene • Lifecycle Reporting',
+            headline: 'Turning CRM architecture, data audits, and health scorecards into reliable revenue execution.',
+            brief: 'I specialize in translating post-sale operational bottlenecks into clean Salesforce workflows. By designing automated task-routing, CRM audit queues, and weighted completeness scorecards (tracking credentials, insurance coverage, call tracking, and outreach), I give commercial and leadership teams accurate data they can act on.',
+            competencies: [
+              'Salesforce task-routing, audit queue governance, and automated data-completeness scorecards',
+              'Cross-functional lifecycle handoff standards connecting Sales, Onboarding, Account Management, and Product',
+              'Translating raw roster, utilization, and hygiene signals into clear weekly operating priorities',
+            ],
+          },
+          'program-ops': {
+            eyebrow: 'Program & Multi-Site Operations',
+            focusTag: 'Multi-Location SOPs • Cross-Functional Rollouts • Supply Chain',
+            headline: 'Orchestrating multi-site operations, vendor workflows, and cross-functional rollouts with measurable reliability.',
+            brief: 'Before scaling healthcare account portfolios, I spent 5+ years leading multi-site physical operations and supply chain workflows—building inventory models, vendor processes, and SOPs that earned three Operations Team MVP awards. I bring structured milestone governance and calm stakeholder alignment to complex operational programs.',
+            competencies: [
+              '5+ years in multi-location operations and supply chain modeling (3x Operations Team MVP)',
+              'Repeatable readiness playbooks and rollout trackers for 50+ provider and multi-site organizations',
+              'Cross-functional stakeholder alignment across operations, technical, and commercial teams without friction',
+            ],
+          },
+        };
+
+        const lensButtons = Array.from(document.querySelectorAll('.lens-btn'));
+        const lensEyebrow = document.getElementById('lens-eyebrow');
+        const lensFocusTag = document.getElementById('lens-focus-tag');
+        const lensHeadline = document.getElementById('lens-headline');
+        const lensBrief = document.getElementById('lens-brief');
+        const lensCompetencies = document.getElementById('lens-competencies');
+
+        const playbookToggles = Array.from(document.querySelectorAll('.playbook-toggle'));
+        const toggleAllPlaybooksBtn = document.getElementById('toggle-all-playbooks-btn');
+
+        const copySummaryBtn = document.getElementById('copy-summary-btn');
+        const printPdfBtn = document.getElementById('print-pdf-btn');
+        const toastBanner = document.getElementById('toast-banner');
+        const toastMessage = document.getElementById('toast-message');
+
+        let toastTimeout = null;
+
+        function showToast(msg) {
+          if (!toastBanner || !toastMessage) return;
+          toastMessage.textContent = msg;
+          toastBanner.classList.remove('hidden');
+          if (toastTimeout) clearTimeout(toastTimeout);
+          toastTimeout = setTimeout(() => {
+            toastBanner.classList.add('hidden');
+          }, 3200);
+        }
+
+        function setLens(lensKey) {
+          const data = lensContent[lensKey];
+          if (!data) return;
+
+          lensButtons.forEach((btn) => {
+            const isSelected = btn.getAttribute('data-lens') === lensKey;
+            btn.setAttribute('aria-selected', String(isSelected));
+            if (isSelected) {
+              btn.classList.remove('border', 'border-stonewarm', 'bg-alabaster', 'text-zinc-700');
+              btn.classList.add('bg-forest-900', 'text-white');
+            } else {
+              btn.classList.remove('bg-forest-900', 'text-white');
+              btn.classList.add('border', 'border-stonewarm', 'bg-alabaster', 'text-zinc-700');
+            }
+          });
+
+          if (lensEyebrow) lensEyebrow.textContent = data.eyebrow;
+          if (lensFocusTag) lensFocusTag.textContent = data.focusTag;
+          if (lensHeadline) lensHeadline.textContent = data.headline;
+          if (lensBrief) lensBrief.textContent = data.brief;
+
+          if (lensCompetencies) {
+            lensCompetencies.innerHTML = data.competencies
+              .map(
+                (item) =>
+                  `<li class="flex items-start gap-2.5"><span class="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest-900"></span><span>${item}</span></li>`
+              )
+              .join('');
+          }
+        }
+
+        lensButtons.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const key = btn.getAttribute('data-lens');
+            if (key) setLens(key);
+          });
+        });
+
+        // Expandable Playbook Cards
+        function updateToggleAllLabel() {
+          if (!toggleAllPlaybooksBtn) return;
+          const allExpanded = playbookToggles.every((btn) => btn.getAttribute('aria-expanded') === 'true');
+          toggleAllPlaybooksBtn.textContent = allExpanded ? 'Collapse All Playbooks' : 'Expand All Playbooks';
+        }
+
+        function setPlaybookState(toggleBtn, expand) {
+          const card = toggleBtn.closest('article');
+          if (!card) return;
+          const body = card.querySelector('.playbook-body');
+          const icon = toggleBtn.querySelector('.chevron-icon');
+          toggleBtn.setAttribute('aria-expanded', String(expand));
+          if (body) {
+            body.classList.toggle('hidden', !expand);
+          }
+          if (icon) {
+            icon.classList.toggle('rotate-180', expand);
+          }
+        }
+
+        playbookToggles.forEach((btn) => {
+          btn.addEventListener('click', () => {
+            const isExpanded = btn.getAttribute('aria-expanded') === 'true';
+            setPlaybookState(btn, !isExpanded);
+            updateToggleAllLabel();
+          });
+        });
+
+        if (toggleAllPlaybooksBtn) {
+          toggleAllPlaybooksBtn.addEventListener('click', () => {
+            const allExpanded = playbookToggles.every((btn) => btn.getAttribute('aria-expanded') === 'true');
+            const targetState = !allExpanded;
+            playbookToggles.forEach((btn) => setPlaybookState(btn, targetState));
+            updateToggleAllLabel();
+          });
+        }
+
+        // Copy Executive Summary to Clipboard (iframe-safe execCommand)
+        function buildExecutiveSummary() {
+          return [
+            'Marvhic Guinto — Strategic Operations, Enterprise Account Leadership & Revenue Systems',
+            'Executive Summary: Operator and enterprise account leader with 11+ years of cross-functional and operational experience, including 6+ years managing ~400 healthcare accounts (~$2.5M ARR) and $50k+ ARR multi-provider enterprise groups (50+ providers) at WebMD Care Directories, alongside 5+ years leading multi-site operations and supply chain workflows (3x Operations Team MVP). Proven track record architecting Salesforce task-routing, CRM audit frameworks, and provider completeness scorecards that improve data accuracy, retention, and expansion.',
+            'Core Pillars: (1) Multi-Site Operations & Supply Chain Foundations (3x Ops MVP), (2) Enterprise & High-Volume Portfolio Scale (~400 accounts / ~$2.5M ARR), (3) Revenue Systems & Provider Data Governance (Salesforce & Scorecards), and (4) Civic & Community Stewardship.',
+          ].join('\n\n');
+        }
+
+        if (copySummaryBtn) {
+          copySummaryBtn.addEventListener('click', () => {
+            try {
+              const temp = document.createElement('textarea');
+              temp.value = buildExecutiveSummary();
+              temp.setAttribute('readonly', '');
+              temp.style.position = 'fixed';
+              temp.style.left = '-9999px';
+              document.body.appendChild(temp);
+              temp.select();
+              const success = document.execCommand('copy');
+              document.body.removeChild(temp);
+              showToast(success ? 'Executive summary copied to clipboard.' : 'Unable to copy automatically.');
+            } catch (err) {
+              showToast('Copy action could not be completed.');
+            }
+          });
+        }
+
+        if (printPdfBtn) {
+          printPdfBtn.addEventListener('click', () => {
+            try {
+              playbookToggles.forEach((btn) => setPlaybookState(btn, true));
+              updateToggleAllLabel();
+              window.print();
+            } catch (err) {
+              showToast('Print preview is unavailable in this environment.');
+            }
+          });
+        }
+      } catch (error) {
+        console.error('Portfolio initialization error:', error);
+      }
+    })();
+  </script>
+</body>
+</html>
